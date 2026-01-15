@@ -3,8 +3,8 @@ load_sampler: False
 use_contact_info: True
 
 char_file: "data/assets/humanoid.xml"
-motion_filepath: "../tests/parc/april272025/demo/TEASER_TERRAIN_mxu.pkl"
-motion_filepath: "data/terrains/civilization.pkl"
+#motion_filepath: "../tests/parc/april272025/demo/TEASER_TERRAIN_mxu.pkl"
+motion_filepath: "/home/zerluo/Downloads/initial/misc_mdm/mdm_climb_run_platform_down_left_curl_dm_compatible.pkl"
 
 other_motion_filepaths: [
 ]
@@ -16,3 +16,6 @@ sampler_filepath: "../Data/samplers/misc_mdm_sampler_cpu.pkl"
 
 mdm_filepaths:
   main: "../tests/parc/april272025/iter_3/p1_train_gen/checkpoints/model_20000.pkl"
+
+
+vis_fps: 1

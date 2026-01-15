@@ -84,6 +84,8 @@ def time_gui():
     main_vars.motion_dt = 1.0 / fps
 
     curr_frame_idx = main_vars.motion_time * fps
+    print("motion_time ", main_vars.motion_time)
+    print("curr_frame_idx ", curr_frame_idx)
 
     motion_changed = False
     psim.SameLine()
@@ -300,6 +302,8 @@ def main_loop():
                                     loop_mode = loop_mode,
                                     **kwargs)
         psim.TreePop()
+
+    print("******* finish ")
     
 
 ps.set_user_callback(main_loop)

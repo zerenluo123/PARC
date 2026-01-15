@@ -1122,15 +1122,15 @@ class MDMMotionPS(ps_util.MotionPS):
         #print("MOTION LENGTH:", motion_length)
 
         
-        if motion_length > 7.0:
-           vis_fps = 1
+        # if motion_length > 7.0:
+        #    vis_fps = 1
         num_frames = int(round(vis_fps * motion_length))
         if num_frames < 2:
             num_frames = 2
 
         if vis_fps == -1:
             num_frames = mlib._motion_frames.shape[0]
-        self.sequence = ps_util.MotionSequencePS(name + " motion sequence", char_color, [0.0, 0.0, 0.0], 
+        self.sequence = ps_util.MotionSequencePS(name + " motion sequence", char_color, [1.0, 0.0, 0.0],
                                                  num_frames, 0.0, motion_length, self.mlib)
 
         self.root_offset = np.array([0.0, 0.0, 0.0])
@@ -1164,7 +1164,7 @@ class MDMMotionPS(ps_util.MotionPS):
     
     def set_motion_sequence_colors(self, frame_colors, num_frames):
         motion_length = self.mlib._motion_lengths[0].item()
-        self.sequence = ps_util.MotionSequencePS(self.name + " motion sequence", [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], 
+        self.sequence = ps_util.MotionSequencePS(self.name + " motion sequence", [0.0, 0.0, 0.0], [0.0, 0.0, 0.0],
                                                  num_frames, 0.0, motion_length, self.mlib,
                                                  frame_colors=frame_colors)
         

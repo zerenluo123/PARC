@@ -1,0 +1,89 @@
+HIERARCHY
+ROOT Pelvis
+{
+    OFFSET 0.000000 0.000000 0.000000
+    CHANNELS 6 Xposition Yposition Zposition Zrotation Yrotation Xrotation
+    JOINT Torso
+    {
+        OFFSET 0.000000 0.000000 23.615099
+        CHANNELS 3 Zrotation Yrotation Xrotation
+        JOINT Head
+        {
+            OFFSET 0.000000 0.000000 22.389400
+            CHANNELS 3 Zrotation Yrotation Xrotation
+            End Site
+            {
+                OFFSET 0.000000 0.000000 22.250000
+            }
+        }
+        JOINT RightUpperArm
+        {
+            OFFSET -2.405000 -18.311001 24.349998
+            CHANNELS 3 Zrotation Yrotation Xrotation
+            JOINT RightLowerArm
+            {
+                OFFSET 0.000000 -27.478800 0.000000
+                CHANNELS 3 Zrotation Yrotation Xrotation
+                    End Site
+                    {
+                        OFFSET 0.000000 -25.894701 0.000000
+                    }
+            }
+        }
+        JOINT LeftUpperArm
+        {
+            OFFSET -2.405000 18.311001 24.349998
+            CHANNELS 3 Zrotation Yrotation Xrotation
+            JOINT LeftLowerArm
+            {
+                OFFSET 0.000000 27.478800 0.000000
+                CHANNELS 3 Zrotation Yrotation Xrotation
+                    End Site
+                    {
+                        OFFSET 0.000000 25.894701 0.000000
+                    }
+            }
+        }
+    }
+    JOINT RightThigh
+    {
+        OFFSET 0.000000 -8.488700 0.000000
+        CHANNELS 3 Zrotation Yrotation Xrotation
+        JOINT RightShin
+        {
+            OFFSET 0.000000 0.000000 -42.154602
+            CHANNELS 3 Zrotation Yrotation Xrotation
+            JOINT RightFoot
+            {
+                OFFSET 0.000000 0.000000 -40.987000
+                CHANNELS 3 Zrotation Yrotation Xrotation
+                End Site
+                {
+                    OFFSET 16.000000 0.000000 -0.875000
+                }
+            }
+        }
+    }
+    JOINT LeftThigh
+    {
+        OFFSET 0.000000 8.488700 0.000000
+        CHANNELS 3 Zrotation Yrotation Xrotation
+        JOINT LeftShin
+        {
+            OFFSET 0.000000 0.000000 -42.154602
+            CHANNELS 3 Zrotation Yrotation Xrotation
+            JOINT LeftFoot
+            {
+                OFFSET 0.000000 0.000000 -40.987000
+                CHANNELS 3 Zrotation Yrotation Xrotation
+                End Site
+                {
+                    OFFSET 16.000000 0.000000 -0.875000
+                }
+            }
+        }
+    }
+}
+MOTION
+Frames: 1284
+Frame Time: 0.008333

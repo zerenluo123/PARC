@@ -153,7 +153,7 @@ class MotionLib():
         
         # assume all motions have the same num frames and length
         num_frames = motion_frames[0].shape[0]
-        motion_length = 1.0 / fps * (num_frames - 1)
+        motion_length = 1.0 / fps * (num_frames - 1) # 一条数据的总时间 (s)
         self._motion_num_frames = num_frames * torch.ones(size=(num_motions,), dtype=torch.long, device=self._device)
         self._motion_lengths = motion_length * torch.ones(size=(num_motions,), dtype=torch.float32, device=self._device)
         

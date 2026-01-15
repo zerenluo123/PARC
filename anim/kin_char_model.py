@@ -213,6 +213,7 @@ class KinCharModel():
         assert(xml_body_root is not None)
 
         body_names = []
+        joint_names = []
         parent_indices = []
         local_translation = []
         local_rotation = []
@@ -425,6 +426,7 @@ class KinCharModel():
                 curr_joint = self._parse_joint(body_name, joint_data, default_joint_type)
 
             body_names.append(body_name)
+            joint_names.append(curr_joint.name)
             parent_indices.append(parent_index)
             local_translation.append(pos)
             local_rotation.append(rot)
@@ -479,7 +481,7 @@ class KinCharModel():
         num_joints = self.get_num_joints()
 
         rot_shape = list(dof.shape[:-1])
-        rot_shape = rot_shape + [num_joints - 1, 4]
+        rot_shape = rot_shape + [num_joints - 1, 4] # [N_fram, n_j - 1, 4]
         joint_rot = torch.zeros(rot_shape, device=dof.device, dtype=dof.dtype)
 
         for j in range(1, num_joints):
@@ -501,15 +503,15 @@ class KinCharModel():
             j_dof_dim = joint.get_dof_dim()
             if (j_dof_dim > 0):
                 j_rot = rot[..., j - 1, :]
-                j_dof = joint.rot_to_dof(j_rot)
+                j_dof = joint.rot_to_dof(j_rot) #
                 joint.set_joint_dof(j_dof, dof)
 
         return dof
 
-    def forward_kinematics(self, root_pos, root_rot, joint_rot):
-        num_joints = self.get_num_joints()
-        body_pos = [None] * num_joints
-        body_rot = [None] * num_joints
+    def forward_kinematics(self, root_pos, root_rot, joint_rot): # joint_rot: [N, 14, 4]
+        num_joints = self.get_num_joints() # 15 include root
+        body_pos = [None] * num_joints # 15 include root
+        body_rot = [None] * num_joints # 15 include root
 
         body_pos[0] = root_pos
         body_rot[0] = root_rot
@@ -539,7 +541,7 @@ class KinCharModel():
         body_rot = torch.stack(body_rot, dim=-2)
         
         return body_pos, body_rot
-    
+
     def compute_frame_dof_vel(self, joint_rot, dt):
         joint_rot0 = joint_rot[..., :-1, :, :]
         joint_rot1 = joint_rot[..., 1:, :, :]
@@ -934,7 +936,7 @@ class KinCharModel():
     def get_geoms(self, body_id) -> List[Geom]: 
         return self._geoms[body_id]
     
-    def extract_frame_data(self, motion_frames):
+    def extract_frame_data(self, motion_frames): # ! convert joint dof rotation to quat rotation
         root_pos = motion_frames[..., 0:3]
         root_rot = motion_frames[..., 3:6]
         root_rot_quat = torch_util.exp_map_to_quat(root_rot)
